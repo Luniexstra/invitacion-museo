@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#596044">
+  <title>Una invitación especial</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --olive: #596044;
+      --olive-dark: #3d4431;
+      --cream: #f3eddf;
+      --paper: #fffaf0;
+      --ink: #38372e;
+      --muted: #777564;
+      --line: #d8cfbb;
+      --rust: #a45f46;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 18px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 18%, #dcd5c3 0, transparent 34%),
+        radial-gradient(ellipse at 88% 84%, #d8d1bd 0, transparent 32%),
+        var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    .card {
+      position: relative;
+      width: min(100%, 620px);
+      padding: clamp(28px, 7vw, 58px);
+      overflow: hidden;
+      border: 1px solid #d5cbb5;
+      border-radius: 4px;
+      background: var(--paper);
+      box-shadow: 0 18px 55px #3d44311c, 0 3px 8px #3d44310d;
+    }
+
+    .card::before, .card::after {
+      position: absolute;
+      z-index: 0;
+      color: #59604416;
+      font-family: Georgia, serif;
+      pointer-events: none;
+    }
+
+    .card::before {
+      content: "♫";
+      top: 8px;
+      right: 24px;
+      font-size: 112px;
+      transform: rotate(12deg);
+    }
+
+    .card::after {
+      content: "♪";
+      bottom: 8px;
+      left: 18px;
+      font-size: 82px;
+      transform: rotate(-12deg);
+    }
+
+    .content { position: relative; z-index: 1; }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--olive);
+      font: 600 0.72rem/1.4 Arial, sans-serif;
+      letter-spacing: 0.2em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      margin: 0;
+      color: var(--olive-dark);
+      font-weight: 400;
+      text-align: center;
+    }
+
+    h1 { font-size: clamp(2.15rem, 8vw, 3.35rem); line-height: 1.08; }
+    h2 { font-size: clamp(1.7rem, 6vw, 2.25rem); }
+
+    .intro, .description {
+      max-width: 430px;
+      margin: 20px auto 0;
+      color: #5e5b4e;
+      font-size: 1.08rem;
+      line-height: 1.75;
+      text-align: center;
+    }
+
+    .vinyl {
+      width: 82px;
+      height: 82px;
+      margin: 26px auto 24px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #39402e;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, #414737 0 2px, #4a503d 3px 4px);
+      box-shadow: 0 5px 12px #2427192b;
+    }
+
+    .vinyl::after {
+      width: 29px;
+      height: 29px;
+      border: 1px solid #e6ddc8;
+      border-radius: 50%;
+      background: var(--rust);
+      content: "♫";
+      color: #fff5e3;
+      font-size: 17px;
+      line-height: 28px;
+      text-align: center;
+    }
+
+    .music-player {
+      max-width: 310px;
+      margin: 20px auto 0;
+      text-align: center;
+    }
+
+    .music-player .button { min-height: 40px; padding: 10px 16px; }
+
+    .music-note {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font: 0.72rem/1.5 Arial, sans-serif;
+    }
+
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .button {
+      min-height: 46px;
+      padding: 12px 22px;
+      border: 1px solid var(--olive);
+      border-radius: 3px;
+      background: var(--olive);
+      color: white;
+      cursor: pointer;
+      font: 600 0.86rem Arial, sans-serif;
+      letter-spacing: 0.04em;
+      transition: background 150ms ease, transform 150ms ease;
+    }
+
+    .button:hover { background: var(--olive-dark); transform: translateY(-1px); }
+    .button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid #a45f4680;
+      outline-offset: 3px;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--olive-dark);
+    }
+
+    .button.secondary:hover { background: #59604412; }
+    .button.text-button {
+      min-height: auto;
+      padding: 8px 4px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 400;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .screen[hidden] { display: none; }
+
+    .form-intro {
+      margin: 10px 0 24px;
+      color: var(--muted);
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    form { display: grid; gap: 17px; }
+
+    .field { display: grid; gap: 7px; }
+
+    label {
+      color: var(--olive-dark);
+      font: 600 0.78rem Arial, sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    input, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: #fffdf8;
+      color: var(--ink);
+      font: 0.96rem Arial, sans-serif;
+    }
+
+    textarea { min-height: 88px; resize: vertical; }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .note {
+      margin: 1px 0 0;
+      color: var(--muted);
+      font: 0.78rem/1.5 Arial, sans-serif;
+    }
+
+    .status {
+      min-height: 1.5em;
+      margin: 12px 0 0;
+      color: var(--olive-dark);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .status.error { color: #923f32; }
+    .footer {
+      margin: 26px 0 0;
+      color: #8c8878;
+      font: 0.7rem Arial, sans-serif;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    @media (max-width: 440px) {
+      .two-columns { grid-template-columns: 1fr; }
+      .card { padding: 30px 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="content">
+      <section class="screen" id="welcome">
+        <p class="eyebrow">Una invitación con cariño</p>
+        <h1>¿Me acompañas<br>a una cita?</h1>
+        <div class="vinyl" aria-hidden="true"></div>
+        <p class="intro">Tengo una idea: una visita al museo, buena música y una tarde para compartir. Preparé esta pequeña invitación especialmente para ti.</p>
+        <div class="music-player">
+          <audio id="backgroundMusic" src="musica.mp3" loop preload="none"></audio>
+          <button class="button secondary" id="musicButton" type="button" aria-pressed="false">▶ Reproducir música</button>
+          <p class="music-note" id="musicStatus" aria-live="polite">Agrega tu canción como <strong>musica.mp3</strong> en la misma carpeta que esta página.</p>
+        </div>
+        <div class="actions">
+          <button class="button" id="startButton" type="button">Abrir invitación</button>
+        </div>
+        <p class="footer">HECHA CON MÚSICA Y UN POQUITO DE CÓDIGO</p>
+      </section>
+
+      <section class="screen" id="question" hidden>
+        <h2>¿Te gustaría tener una cita conmigo?</h2>
+        <p class="description">Podríamos ir a un museo y después seguir la tarde con nuestra música favorita. Sin presión: lo importante es que te sientas cómoda.</p>
+        <div class="actions">
+          <button class="button" id="yesButton" type="button">Sí, me encantaría</button>
+          <button class="button secondary" id="noButton" type="button">No, gracias</button>
+        </div>
+        <div class="status" id="reconsideration" aria-live="polite" hidden>
+          <p>¿Te doy una segunda oportunidad de pensarlo? Prometo buena música y que tú también eliges el plan.</p>
+          <div class="actions">
+            <button class="button" id="maybeButton" type="button">Bueno, sí</button>
+            <button class="button secondary" id="finalNoButton" type="button">No, prefiero dejarlo aquí</button>
+          </div>
+        </div>
+        <p class="status" id="finalNo" aria-live="polite" hidden>
+          Gracias por decirme. Todo bien y cero presión. 💛
+          <button class="button text-button" id="returnAfterNo" type="button">Volver a la invitación</button>
+        </p>
+      </section>
+
+      <section class="screen" id="details" hidden>
+        <h2>Los detalles de la cita</h2>
+        <p class="form-intro">Completa lo que te parezca. El lugar, los horarios y el plan se pueden conversar y cambiar.</p>
+        <form id="dateForm">
+          <div class="field">
+            <label for="fullName">Nombre completo</label>
+            <input id="fullName" name="fullName" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="place">Lugar</label>
+            <input id="place" name="place" maxlength="120" value="Ir a la exposición (Historias entretejidas)" required>
+          </div>
+          <div class="field">
+            <label for="date">Fecha propuesta</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <div class="two-columns">
+            <div class="field">
+              <label for="meetTime">Hora para encontrarnos</label>
+              <input id="meetTime" name="meetTime" type="time" required>
+            </div>
+            <div class="field">
+              <label for="returnTime">Hora aproximada de regreso</label>
+              <input id="returnTime" name="returnTime" type="time" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="pickup">Punto de encuentro o recogida (opcional)</label>
+            <input id="pickup" name="pickup" maxlength="160" placeholder="Un lugar público que te quede cómodo">
+            <p class="note">Por seguridad, elige un lugar público. También podemos encontrarnos directamente en el museo.</p>
+          </div>
+          <div class="field">
+            <label for="notes">¿Algo que te gustaría agregar? (opcional)</label>
+            <textarea id="notes" name="notes" maxlength="500" placeholder="Una exposición, una canción para el camino..."></textarea>
+          </div>
+          <div class="actions">
+            <button class="button" type="submit">Guardar y descargar invitación PDF</button>
+          </div>
+          <p class="status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="screen" id="thanks" hidden>
+        <p class="eyebrow">Invitación guardada</p>
+        <h2>¡Qué emoción!</h2>
+        <div class="vinyl" aria-hidden="true"></div>
+        <p class="description">¡Ya descargaste el PDF! Ahora mándamelo por WhatsApp o correo y confirmamos juntos los detalles y la música para el camino.</p>
+        <p class="note" style="text-align: center">La página no puede enviarlo automáticamente; adjunta el archivo <strong>invitacion-a-una-cita.pdf</strong> que se descargó.</p>
+        <div class="actions">
+          <button class="button" id="shareButton" type="button">Compartir PDF</button>
+          <button class="button secondary" id="backButton" type="button">Volver a ver la invitación</button>
+        </div>
+        <p class="status" id="shareStatus" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const screens = {
+      welcome: document.getElementById("welcome"),
+      question: document.getElementById("question"),
+      details: document.getElementById("details"),
+      thanks: document.getElementById("thanks")
+    };
+
+    function showScreen(name) {
+      if (name === "question") {
+        document.getElementById("reconsideration").hidden = true;
+        document.getElementById("finalNo").hidden = true;
+        document.getElementById("noButton").disabled = false;
+      }
+      Object.entries(screens).forEach(([key, screen]) => {
+        screen.hidden = key !== name;
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const music = document.getElementById("backgroundMusic");
+    const musicButton = document.getElementById("musicButton");
+    const musicStatus = document.getElementById("musicStatus");
+
+    musicButton.addEventListener("click", async () => {
+      if (music.paused) {
+        try {
+          await music.play();
+          musicStatus.textContent = "Sonando desde la primera vista. Puedes pausar o reanudar cuando quieras.";
+        } catch {
+          musicStatus.textContent = "No se pudo reproducir. Revisa que musica.mp3 esté junto a index.html y vuelve a intentarlo.";
+        }
+      } else {
+        music.pause();
+      }
+    });
+
+    music.addEventListener("play", () => {
+      musicButton.textContent = "❚❚ Pausar música";
+      musicButton.setAttribute("aria-pressed", "true");
+    });
+    music.addEventListener("pause", () => {
+      musicButton.textContent = "▶ Reproducir música";
+      musicButton.setAttribute("aria-pressed", "false");
+    });
+    music.addEventListener("error", () => {
+      musicStatus.textContent = "No encontramos musica.mp3. Pon el archivo en la misma carpeta que index.html.";
+    });
+
+    document.getElementById("startButton").addEventListener("click", () => showScreen("question"));
+    document.getElementById("yesButton").addEventListener("click", () => showScreen("details"));
+    document.getElementById("noButton").addEventListener("click", () => {
+      document.getElementById("reconsideration").hidden = false;
+      document.getElementById("noButton").disabled = true;
+    });
+    document.getElementById("maybeButton").addEventListener("click", () => showScreen("details"));
+    document.getElementById("finalNoButton").addEventListener("click", () => {
+      document.getElementById("reconsideration").hidden = true;
+      document.getElementById("finalNo").hidden = false;
+    });
+    document.getElementById("returnAfterNo").addEventListener("click", () => showScreen("welcome"));
+
+    document.getElementById("backButton").addEventListener("click", () => showScreen("welcome"));
+
+    function asciiText(value) {
+      return String(value)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^\x20-\x7E]/g, "");
+    }
+
+    function pdfEscape(value) {
+      return asciiText(value).replace(/([\\()])/g, "\\$1");
+    }
+
+    function wrapText(value, maxLength) {
+      const words = asciiText(value).split(/\s+/);
+      const lines = [];
+      let line = "";
+      words.forEach((word) => {
+        if (line && (line + " " + word).length > maxLength) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = line ? line + " " + word : word;
+        }
+      });
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function makePdf(values) {
+      const commands = [
+        "0.96 0.93 0.87 rg", "0 0 612 792 re f",
+        "0.35 0.38 0.27 rg", "0 632 612 160 re f",
+        "0.64 0.37 0.27 rg", "0 624 612 8 re f",
+        "0.87 0.83 0.73 RG", "28 28 556 736 re S",
+        "BT", "/F2 25 Tf", "1 1 1 rg", "1 0 0 1 54 728 Tm", "(INVITACION ESPECIAL) Tj",
+        "/F1 12 Tf", "0.94 0.91 0.83 rg", "1 0 0 1 55 701 Tm", "(Una tarde de museo, buena musica y buena compania) Tj",
+        "/F1 18 Tf", "0.24 0.27 0.19 rg", "1 0 0 1 54 590 Tm", "(El plan) Tj",
+        "0.64 0.37 0.27 RG", "54 578 m 558 578 l S",
+        "ET"
+      ];
+      const rows = [
+        ["Nombre completo", values.fullName],
+        ["Lugar", values.place],
+        ["Fecha propuesta", values.date],
+        ["Hora para encontrarnos", values.meetTime],
+        ["Hora aproximada de regreso", values.returnTime],
+        ["Punto de encuentro", values.pickup || "A convenir"],
+        ["Notas", values.notes || "Sin notas adicionales"]
+      ];
+      let y = 552;
+      rows.forEach(([label, value]) => {
+        const lines = wrapText(value, 73);
+        commands.push(
+          "BT", "/F2 10 Tf", "0.35 0.38 0.27 rg", "1 0 0 1 55 " + y + " Tm", "(" + pdfEscape(label.toUpperCase()) + ") Tj",
+          "/F1 12 Tf", "0.22 0.22 0.18 rg", "1 0 0 1 55 " + (y - 18) + " Tm"
+        );
+        lines.forEach((line, index) => {
+          if (index > 0) commands.push("0 -15 Td");
+          commands.push("(" + pdfEscape(line) + ") Tj");
+        });
+        commands.push("ET");
+        y -= 18 + Math.max(lines.length, 1) * 15 + 13;
+      });
+      commands.push(
+        "0.35 0.38 0.27 rg", "54 58 504 62 re f",
+        "BT", "/F1 11 Tf", "1 1 1 rg", "1 0 0 1 70 98 Tm",
+        "(Los detalles se pueden conversar y cambiar. Lo importante es) Tj",
+        "1 0 0 1 70 80 Tm", "(que ambos se sientan comodos con el plan.) Tj",
+        "ET"
+      );
+      const stream = commands.join("\n");
+      const objects = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
+        "<< /Length " + new TextEncoder().encode(stream).length + " >>\nstream\n" + stream + "\nendstream"
+      ];
+      const encoder = new TextEncoder();
+      let pdf = "%PDF-1.4\n";
+      const offsets = [0];
+      objects.forEach((object, index) => {
+        offsets.push(encoder.encode(pdf).length);
+        pdf += (index + 1) + " 0 obj\n" + object + "\nendobj\n";
+      });
+      const xrefOffset = encoder.encode(pdf).length;
+      pdf += "xref\n0 " + (objects.length + 1) + "\n0000000000 65535 f \n";
+      offsets.slice(1).forEach((offset) => {
+        pdf += String(offset).padStart(10, "0") + " 00000 n \n";
+      });
+      pdf += "trailer\n<< /Size " + (objects.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+      return new Blob([encoder.encode(pdf)], { type: "application/pdf" });
+    }
+
+    let invitationPdf;
+    const pdfName = "invitacion-a-una-cita.pdf";
+
+    document.getElementById("dateForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+
+      const values = Object.fromEntries(new FormData(form).entries());
+      invitationPdf = makePdf(values);
+      const url = URL.createObjectURL(invitationPdf);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = pdfName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      document.getElementById("formStatus").textContent = "PDF descargado. ¡Gracias por armar el plan!";
+      showScreen("thanks");
+    });
+
+    document.getElementById("shareButton").addEventListener("click", async () => {
+      const status = document.getElementById("shareStatus");
+      if (!invitationPdf) {
+        status.textContent = "Primero completa el formulario para crear el PDF.";
+        return;
+      }
+
+      const file = new File([invitationPdf], pdfName, { type: "application/pdf" });
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        try {
+          await navigator.share({ files: [file], title: "Invitación a una cita" });
+          status.textContent = "PDF compartido. ¡Gracias!";
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            status.textContent = "No se pudo abrir la opción para compartir. Puedes adjuntar el PDF descargado manualmente.";
+          }
+        }
+      } else {
+        status.textContent = "Adjunta el archivo invitacion-a-una-cita.pdf descargado y envíamelo por WhatsApp o correo.";
+      }
+    });
+  </script>
+</body>
+</html>
